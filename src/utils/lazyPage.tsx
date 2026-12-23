@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import LoadingIndicator from '../components/ui/LoadingIndicator';
+import { reloadOnceForChunkError } from './chunkReload';
 
 // React.lazy caches rejected imports. Discard a failed import so route retry/navigation
 // can try the loader again, while retaining successful module caching.
@@ -14,6 +15,9 @@ export function lazyPage(loader: () => Promise<{ default: ComponentType<any> }>)
       }, 30000);
     });
     return Promise.race([loader(), deadline]).finally(() => clearTimeout(timer)).catch((error) => {
+      // Stale chunk after a deploy: reload once for the fresh build
+      // instead of surfacing the route error screen.
+      reloadOnceForChunkError(error);
       Page = lazy(load);
       throw error;
     });

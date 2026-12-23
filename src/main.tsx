@@ -6,6 +6,9 @@ import App from './App.tsx';
 import './index.css';
 import { I18nProvider } from './i18n';
 import { AppToastProvider } from './components/ui/AppToastProvider';
+import { installChunkReloadHandler } from './utils/chunkReload';
+
+installChunkReloadHandler();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -3,6 +3,8 @@ import { useRouteError, useNavigate, useLocation } from 'react-router-dom';
 import { AlertCircle, RefreshCcw, Home, ChevronLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useI18n } from '../i18n';
+import { isChunkLoadError, reloadOnceForChunkError } from '../utils/chunkReload';
+import LoadingIndicator from './ui/LoadingIndicator';
 
 export default function RouteError() {
   const error = useRouteError() as any;
@@ -11,6 +13,12 @@ export default function RouteError() {
   const { translate } = useI18n();
 
   console.error('Route Error:', error);
+
+  // Stale chunk after a deploy: reload once for the fresh build and
+  // show loading meanwhile, never the error screen.
+  if (isChunkLoadError(error) && reloadOnceForChunkError(error)) {
+    return <LoadingIndicator fullScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 font-sans">

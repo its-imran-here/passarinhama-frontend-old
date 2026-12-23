@@ -46,10 +46,11 @@ for (const [feature, path] of [['technicopro', '/technicopro'], ['user', '/direc
     assert.ok(h.queries.every(query => query.skip));
   });
 }
-test('no-view and inactive/deleted accounts remain restricted without module links or feed requests', () => {
+test('no-view and inactive/deleted accounts see a neutral welcome, never a restricted section', () => {
   for (const [features, extra] of [[[], {}], [['technicopro'], {status: 'suspended'}], [[], {is_superuser: true, is_deleted: true}]]) {
     const h = render(features, extra);
-    assert.equal(elements(h.tree, 'restricted').length, 1);
+    assert.equal(elements(h.tree, 'restricted').length, 0);
+    assert.match(JSON.stringify(h.tree), /Welcome to the ArchiCoPro Extranet/);
     assert.equal(elements(h.tree, 'button').length, 0); assert.ok(h.queries.every(query => query.skip));
   }
 });

@@ -11,13 +11,13 @@ interface PublicRouteProps {
 }
 
 const PublicRoute: React.FC<PublicRouteProps> = ({ children }) => {
-  const { status } = useSelector((state: RootState) => state.auth);
+  const { status, user } = useSelector((state: RootState) => state.auth);
   const location = useLocation();
   if (status === 'initializing') return <LoadingIndicator fullScreen />;
   if (status === 'error') return <SessionError />;
 
   if (status === 'authenticated') {
-    return <Navigate to={authDestination(location.state?.from)} replace />;
+    return <Navigate to={authDestination(location.state?.from, user)} replace />;
   }
 
   return <>{children}</>;
