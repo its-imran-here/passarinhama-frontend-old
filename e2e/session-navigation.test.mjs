@@ -101,12 +101,13 @@ test('delayed /me shows one full-screen spinner, never denial or protected conte
   } finally { pending.release(); await f.close(); }
 });
 
-test('confirmed denial stays at destination; anonymous login restores destination', async () => {
+test('confirmed denial lands quietly on Home without a restricted section; anonymous login restores destination', async () => {
   let f = await fixture({ profile: user({ permissions: [], user_permissions: [] }) });
   try {
     await f.page.goto(`${origin}/trainings`);
-    await f.page.getByRole('heading', { name: en.common.accessRestrictedTitle }).waitFor();
-    assert.equal(new URL(f.page.url()).pathname, '/trainings');
+    await f.page.getByRole('heading', { name: en.homePage.noModulesTitle }).waitFor();
+    assert.equal(await f.page.getByText(en.common.accessRestrictedTitle, { exact: true }).count(), 0);
+    assert.equal(new URL(f.page.url()).pathname, '/');
     assert.equal(f.state.requests.some((r) => r.includes('/trainings/trainings')), false);
   } finally { await f.close(); }
   f = await fixture({ anonymous: true });

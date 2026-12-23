@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { Search, ArrowUpRight, Calendar, FileText, MessageSquare, BookOpen, Wrench, FolderOpen, Users } from 'lucide-react';
 import MemberProfileModal from '../components/MemberProfileModal';
 import { useGetDashboardSearchQuery } from '../redux/features/dashboard/dashboardApi';
 import { usePermissions } from '../hooks/usePermissions';
 import { useI18n } from '../i18n';
 import { SEARCH_PERMISSION_FEATURES, getSearchResultPath, visibleSearchResults } from '../utils/search';
-import AccessRestrictedNotice from '../components/ui/AccessRestrictedNotice';
+import { getDefaultDestination } from '../utils/navigation';
 import { getApiErrorDisplayMessage } from '../utils/apiErrorMessages';
 import type { PermissionFeature } from '../redux/features/auth/permissionUtils';
 
@@ -30,7 +30,7 @@ export default function SearchResults() {
   const [input, setInput] = useState(q);
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
   useEffect(() => { setInput(q); }, [q]);
-  const { hasPermission } = usePermissions();
+  const { user, hasPermission } = usePermissions();
   const { translate, localeCode } = useI18n();
   const canSearch = Object.values(SEARCH_PERMISSION_FEATURES).some(feature => hasPermission(feature, 'view'));
   const { currentData: data, isFetching, isError, error, refetch } = useGetDashboardSearchQuery(
@@ -47,7 +47,7 @@ export default function SearchResults() {
   const changeParams = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params); Object.entries(changes).forEach(([key, value]) => next.set(key, value)); setParams(next);
   };
-  if (!canSearch) return <div className="p-6"><AccessRestrictedNotice /></div>;
+  if (!canSearch) return <Navigate to={getDefaultDestination(user) ?? '/'} replace />;
   return <section className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6 lg:p-8">
     <MemberProfileModal memberId={selectedMemberId} onClose={() => setSelectedMemberId(null)} />
     <header className="space-y-4">

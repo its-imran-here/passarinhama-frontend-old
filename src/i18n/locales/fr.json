@@ -263,6 +263,8 @@
   "homePage": {
     "moduleLandingTitle": "Vos modules disponibles",
     "moduleLandingDescription": "Votre compte a accès aux modules ci-dessous. Ouvrez un module pour commencer.",
+    "noModulesTitle": "Bienvenue sur l'extranet ArchiCoPro",
+    "noModulesDescription": "Votre compte est actif. Les rubriques qui vous sont ouvertes apparaîtront ici dès leur activation pour votre compte. Si vous attendez une rubrique, veuillez contacter l'équipe ArchiCoPro.",
     "hero": {
       "welcome": "Bienvenue sur l'extranet ArchiCoPro",
       "title": "Votre espace professionnel dédié à l’architecture",

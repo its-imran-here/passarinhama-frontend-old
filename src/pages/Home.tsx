@@ -10,7 +10,6 @@ import {
   MapPin,
   MessageSquare,
 } from "lucide-react";
-import AccessRestrictedNotice from "../components/ui/AccessRestrictedNotice";
 import {
   useGetForumsQuery,
 } from "../redux/features/forum/forumApi";
@@ -164,7 +163,22 @@ export default function Home() {
 
   if (isLoading) return <LoadingIndicator />;
   if (!canViewAnyHomeSection) {
-    return destination ? <Navigate to={destination} replace /> : <AccessRestrictedNotice />;
+    if (destination) return <Navigate to={destination} replace />;
+    // No module is available to this account yet. Show a neutral
+    // welcome instead of an "Access Restricted" section (Marie,
+    // 17 Dec 2026: the restricted wording creates anxiety).
+    return (
+      <main className="home-page bg-[var(--archi-bg)]">
+        <section className="rounded-[14px] border border-[var(--archi-border)] bg-white px-6 py-10 text-center">
+          <h2 className="text-xl font-bold text-[var(--archi-text)]">
+            {translate("homePage.noModulesTitle")}
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[var(--archi-secondary)]">
+            {translate("homePage.noModulesDescription")}
+          </p>
+        </section>
+      </main>
+    );
   }
 
   return (
